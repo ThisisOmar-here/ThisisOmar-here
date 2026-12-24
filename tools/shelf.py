@@ -100,7 +100,7 @@ def sfa_top(w):
     bar = w - 24 - 118 - 24 - 62
     rows = [("7B model", 57, "57%"), ("27B model", 14, "14%"), ("DeepSeek", 3.8, "3.8%")]
     out = (f'<rect width="{w}" height="238" fill="{NAVY}"/>'
-           + lines(24, 44, ["How often each AI model", "believed a fake claim"], 21, WHITE, 28, weight=600))
+           + lines(24, 44, ["How often the AI models I tested", "believed a fake claim"], 20, WHITE, 28, weight=600))
     for i, (n, v, s) in enumerate(rows):
         y = 104 + i * 40
         out += (text(24, y + 20, n, 17, WHITE) + f'<rect x="126" y="{y}" width="{bar * v / 57:.1f}" height="28" rx="4" fill="{AMBER}"/>'
@@ -124,8 +124,8 @@ minusbg()
 for theme in THEMES:
     card = (8, 404)
     half(f"sfa-bench-{theme}", theme, *card, sfa_top, "SFA-Bench",
-         ["A safety test for AI agents, plus a", "check that stopped all 105 test", "attacks. Python, open source."],
-         "SFA-Bench: a 7B model believed 57% of fake claims, a 27B model 14%, DeepSeek 3.8%")
+         ["My safety test for AI agents: 1,050", "runs, open source, with a preprint.", "My final check stopped all 105 attacks."],
+         "SFA-Bench, 1,050 test runs: a 7B model believed 57% of fake claims, a 27B model 14%, DeepSeek 3.8%")
     half(f"darb-{theme}", theme, *card, darb_top, "Darb",
          ["A 3D home screen for car displays,", "with offline maps of Jordan. It runs", "in a real car."],
          "Darb: a 3D home screen for car displays, with offline maps of Jordan")
