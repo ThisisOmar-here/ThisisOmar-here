@@ -27,13 +27,13 @@ FONT_CSS = (
     % (b64("bricolage-800.woff2"), b64("dmsans-400.woff2"), b64("dmsans-700.woff2"))
 )
 CLEANIQ = "data:image/png;base64," + b64("cleaniq-icon.png")
-NICETABLE = "data:image/png;base64," + b64("nicetable-icon.png")
 ZENITH = "data:image/png;base64," + b64("zenith-icon.png")
 
 INK = "#141414"
 WHITE = "#FFFFFF"
 COBALT = "#2F5BFF"
 LIME = "#C8F55A"
+GREEN = "#0A7A4A"   # MinusBG brand green
 PINK = "#FF6FA8"
 ORANGE = "#FF8A1F"
 VIOLET = "#7B5CFF"
@@ -103,15 +103,18 @@ def build(theme):
             + text(X0, 274, "Arabic + English · Jordan, the Gulf, remote.", 14.5, n_para))
     svg("name", theme, w, 300, n_bg, body, "Omar Albarghouthi, AI Engineer, open to work")
 
-    # NiceTable (half, 300 tall)
+    # MinusBG (half, 300 tall); the mark is drawn inline from the site's logo
     icon = (f'<rect x="{X0}" y="{X0}" width="52" height="52" rx="14" fill="{WHITE}"/>'
-            f'<image href="{NICETABLE}" x="{X0 + 9}" y="{X0 + 9}" width="34" height="34"/>')
+            f'<g transform="translate({X0 + 8} {X0 + 8}) scale(1.125)">'
+            f'<rect width="32" height="32" rx="7.5" fill="{GREEN}"/>'
+            f'<circle cx="16" cy="11" r="5" fill="{WHITE}"/>'
+            f'<rect x="6" y="19" width="20" height="6" rx="3" fill="{WHITE}"/></g>')
     body = (icon + label(X0 + 66, X0 + 31, "LIVE PRODUCT", WHITE) + arrow(w - X0 - 24, X0 + 2, WHITE)
-            + text(X0, 196, "NiceTable", 38, WHITE, DISPLAY, 800, ls=-0.5)
-            + text(X0, 226, "Paste messy text, get a clean table you can", 15, WHITE)
-            + text(X0, 246, "restyle and export. No account needed.", 15, WHITE)
-            + text(X0, 276, "nice-table.vercel.app", 13, WHITE, weight=700, opacity=0.85))
-    svg("nicetable", theme, w, 300, COBALT, body, "NiceTable, live product: messy text to clean tables")
+            + text(X0, 196, "MinusBG", 38, WHITE, DISPLAY, 800, ls=-0.5)
+            + text(X0, 226, "Remove the background from any photo.", 15, WHITE)
+            + text(X0, 246, "Free, full size, no account needed.", 15, WHITE)
+            + text(X0, 276, "minusbg.com", 13, WHITE, weight=700, opacity=0.85))
+    svg("minusbg", theme, w, 300, GREEN, body, "MinusBG, live product: free background remover")
 
     # Quarter tiles (220 x 220)
     q = 220
