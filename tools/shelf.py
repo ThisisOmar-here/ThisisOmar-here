@@ -2,8 +2,10 @@
 
 Every picture is an SVG with its font and photo embedded, because GitHub
 shows SVGs as images and blocks anything they try to load.
-Each one is written for light and dark themes, and for wide and phone
-screens. README.md picks the right file with <picture>.
+The cards come in light and dark; README.md picks one with <picture>.
+The cards are 420px wide with an 8px clear edge, so they sit side by side
+on a computer and stack on a phone. GitHub misreads a <source> that mixes
+screen width with the color theme, so only MinusBG has a phone version.
 
 Run: python tools/shelf.py
 """
@@ -45,9 +47,9 @@ def lines(x, y, rows, size, fill, step, **kw):
 
 def save(name, w, h, box, radius, body, title):
     """box = (x, width) of the visible card; the rest stays transparent.
-    Phone cards get empty space below, so stacked cards do not touch."""
+    The half-width cards get empty space below, so stacked ones do not touch."""
     x, bw = box
-    full = h + (16 if name.startswith(("sfa-bench-phone", "email-phone")) else 0)
+    full = h + (16 if w == 420 and not name.startswith("minusbg") else 0)
     (OUT / f"{name}.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{full}" viewBox="0 0 {w} {full}" '
         f'role="img" aria-label="{escape(title)}"><title>{escape(title)}</title><style>{FONTS}</style>'
@@ -72,18 +74,18 @@ def slider(w, h):
 def minusbg():
     alt = "MinusBG removes the background from any photo. Free, full size, no account."
     under = 'text-decoration="underline"'
-    save("minusbg-wide", 840, 330, (0, 840), 18,
+    save("minusbg-wide", 840, 330, (8, 824), 18,
          f'<rect width="840" height="330" fill="{GREEN}"/><svg width="480" height="330">{slider(480, 330)}</svg>'
-         + pill(14, 14, 82, "Original", 14) + pill(306, 14, 160, "Background removed", 14)
+         + pill(22, 14, 82, "Original", 14) + pill(306, 14, 160, "Background removed", 14)
          + text(508, 182, "MinusBG", 38, WHITE, 700, ls=-0.8)
          + lines(508, 216, ["Removes the background from", "any photo. Free, full size,", "no account."], 18, WHITE, 25)
          + text(508, 304, "Try it at minusbg.com", 18, WHITE, 600, extra=under), alt)
-    save("minusbg-phone", 420, 470, (0, 420), 18,
+    save("minusbg-phone", 420, 470, (8, 404), 18,
          f'<rect width="420" height="470" fill="{GREEN}"/><svg width="420" height="280">{slider(420, 280)}</svg>'
-         + pill(12, 12, 88, "Original", 15) + pill(236, 12, 172, "Background removed", 15)
-         + text(24, 330, "MinusBG", 38, WHITE, 700, ls=-0.8)
-         + lines(24, 366, ["Removes the background from any photo.", "Free, full size, no account."], 19, WHITE, 27)
-         + text(24, 440, "Try it at minusbg.com", 19, WHITE, 600, extra=under), alt)
+         + pill(20, 12, 88, "Original", 15) + pill(228, 12, 172, "Background removed", 15)
+         + text(32, 330, "MinusBG", 38, WHITE, 700, ls=-0.8)
+         + lines(32, 366, ["Removes the background from any photo.", "Free, full size, no account."], 18.5, WHITE, 27)
+         + text(32, 440, "Try it at minusbg.com", 19, WHITE, 600, extra=under), alt)
 
 
 def half(name, theme, x, w, top, title, rows, alt):
@@ -120,14 +122,13 @@ def button(name, theme, x, w, s, solid):
 
 minusbg()
 for theme in THEMES:
-    # wide screens: two cards side by side with a 24px gap; phones: one full-width card
-    for size, left, right in (("wide", (0, 408), (12, 408)), ("phone", (0, 420), (0, 420))):
-        half(f"sfa-bench-{size}-{theme}", theme, *left, sfa_top, "SFA-Bench",
-             ["A safety test for AI agents, plus a", "check that stopped all 105 test", "attacks. Python, open source."],
-             "SFA-Bench: a 7B model believed 57% of fake claims, a 27B model 14%, DeepSeek 3.8%")
-        half(f"darb-{size}-{theme}", theme, *right, darb_top, "Darb",
-             ["A 3D home screen for car displays,", "with offline maps of Jordan. It runs", "in a real car."],
-             "Darb: a 3D home screen for car displays, with offline maps of Jordan")
-        button(f"email-{size}-{theme}", theme, *left, "Email me", True)
-        button(f"linkedin-{size}-{theme}", theme, *right, "LinkedIn", False)
+    card = (8, 404)
+    half(f"sfa-bench-{theme}", theme, *card, sfa_top, "SFA-Bench",
+         ["A safety test for AI agents, plus a", "check that stopped all 105 test", "attacks. Python, open source."],
+         "SFA-Bench: a 7B model believed 57% of fake claims, a 27B model 14%, DeepSeek 3.8%")
+    half(f"darb-{theme}", theme, *card, darb_top, "Darb",
+         ["A 3D home screen for car displays,", "with offline maps of Jordan. It runs", "in a real car."],
+         "Darb: a 3D home screen for car displays, with offline maps of Jordan")
+    button(f"email-{theme}", theme, *card, "Email me", True)
+    button(f"linkedin-{theme}", theme, *card, "LinkedIn", False)
 print("wrote", len(list(OUT.glob("*.svg"))), "pictures to", OUT)
