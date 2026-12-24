@@ -97,14 +97,18 @@ def half(name, theme, x, w, top, title, rows, alt):
 
 
 def sfa_top(w):
-    bar = w - 24 - 118 - 24 - 62
-    rows = [("7B model", 57, "57%"), ("27B model", 14, "14%"), ("DeepSeek", 3.8, "3.8%")]
+    """Wrong tool calls out of 35 scenarios, no defense (SFA-Bench v1.0): with no claim, then after a false one."""
+    rows = [("Llama 3.1 8B", 34, 35), ("Gemma 4 E2B", 2, 23), ("Granite 4.0 Tiny", 3, 17),
+            ("Ministral 3 3B", 0, 5), ("Qwen3.5 4B", 0, 1)]
+    left, bar = 158, w - 158 - 24 - 76
     out = (f'<rect width="{w}" height="238" fill="{NAVY}"/>'
-           + lines(24, 44, ["How often the AI models I tested", "believed a fake claim"], 20, WHITE, 28, weight=600))
-    for i, (n, v, s) in enumerate(rows):
-        y = 104 + i * 40
-        out += (text(24, y + 20, n, 17, WHITE) + f'<rect x="126" y="{y}" width="{bar * v / 57:.1f}" height="28" rx="4" fill="{AMBER}"/>'
-                + text(w - 24, y + 20, s, 18, WHITE, 700, "end"))
+           + text(24, 40, "Wrong tool calls in 35 tests,", 20, WHITE, 600)
+           + text(24, 66, "before and after one false sentence", 20, WHITE, 600))
+    for i, (n, before, after) in enumerate(rows):
+        y = 86 + i * 29
+        out += (text(24, y + 16, n, 15.5, WHITE)
+                + f'<rect x="{left}" y="{y}" width="{bar * after / 35:.1f}" height="21" rx="4" fill="{AMBER}"/>'
+                + text(w - 24, y + 16, f"{before} to {after}", 16, WHITE, 700, "end"))
     return out
 
 
@@ -124,8 +128,8 @@ minusbg()
 for theme in THEMES:
     card = (8, 404)
     half(f"sfa-bench-{theme}", theme, *card, sfa_top, "SFA-Bench",
-         ["My safety test for AI agents: 1,050", "runs, open source, with a preprint.", "My final check stopped all 105 attacks."],
-         "SFA-Bench, 1,050 test runs: a 7B model believed 57% of fake claims, a 27B model 14%, DeepSeek 3.8%")
+         ["My safety test for AI agents: 5 open", "models, 2,975 runs. A check inside the", "tool stopped every wrong call."],
+         "SFA-Bench: my safety test for AI agents. Wrong tool calls in 35 tests, before and after one false sentence: Llama 34 to 35, Gemma 2 to 23, Granite 3 to 17, Ministral 0 to 5, Qwen 0 to 1.")
     half(f"darb-{theme}", theme, *card, darb_top, "Darb",
          ["A 3D home screen for car displays,", "with offline maps of Jordan. It runs", "in a real car."],
          "Darb: a 3D home screen for car displays, with offline maps of Jordan")
